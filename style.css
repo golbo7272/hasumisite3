@@ -1,0 +1,153 @@
+/* サイト全体の基本フォント（日本語対応のNoto Sans JP） */
+:root{
+    --primary-color: #1a1a1a;
+    --text-white: #f5f5f5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 400;
+    background-color: var(--primary-color);
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ▼▼▼ 追加：ヘッダーのスタイル ▼▼▼ */
+.site-header {
+    position: fixed; /* 上部に固定 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between; /* ロゴとメニューを左右に配置 */
+    align-items: center;
+    background-color: rgba(26, 26, 26, 0.9); /* 背景を少し透過させる */
+    z-index: 1000; /* 他の要素より手前に表示 */
+    backdrop-filter: blur(5px); /* すりガラス効果 */
+}
+
+.header-logo {
+    font-family: "Caveat", cursive;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.header-nav ul {
+    display: flex;
+    gap: 20px;
+}
+
+.header-nav a {
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.header-nav a:hover {
+    color: #cccccc;
+}
+/* ▲▲▲ ヘッダー終了 ▲▲▲ */
+
+
+.hero {
+    height: 40vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* 画像設定 */
+    background-image: url('image/R.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    background-blend-mode: overlay;
+    
+    /* ヘッダーが被るので少し余白調整（好みで変更可） */
+    padding-top: 60px; 
+}
+
+/* タイトルや見出しにアクセントとしてCaveatを使う */
+h1 {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: 4rem;
+    
+    /* ▼▼▼ 追加：アニメーションの適用 ▼▼▼ */
+    opacity: 0; /* 最初は非表示 */
+    animation: fadeInMove 2s ease forwards; /* 2秒かけて実行 */
+}
+
+/* ▼▼▼ 追加：ふわっと出てくる動きの定義 ▼▼▼ */
+@keyframes fadeInMove {
+    0% {
+        opacity: 0;
+        transform: translateY(20px); /* 少し下から */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); /* 元の位置へ */
+    }
+}
+
+.container{
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.episode-card{
+    display: block;
+    background-color: #2d2d2d;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.episode-card:hover{
+    transform: translateY(-5px);
+}
+
+.episode-title{
+    font-family: "Caveat", cursive;
+    font-size: 3rem;
+    color: #f5f5f5;
+    margin-bottom: 10px;
+}
+
+.episode-desc{
+    font-size:1rem;
+    color: #cccccc;
+}
+
+@media (max-width: 768px){
+    .container{
+        grid-template-columns: 1fr;
+    }
+    /* スマホ時はヘッダーの余白を少し調整 */
+    .site-header {
+        padding: 15px 20px;
+    }
+
+    /* h1の文字サイズを小さくする */
+    h1 {
+        font-size: 2.5rem; /* 4remから2.5remに縮小 */
+        padding: 0 10px;   /* 左右に少し余白を持たせて窮屈さを防ぐ */
+    }
+
+    /* ついでにカードのタイトルのサイズも少し調整しておくとバランスが良いです */
+    .episode-title {
+        font-size: 2rem;
+    }
+}

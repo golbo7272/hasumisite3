@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Noto+Sans+JP:wght@100..900&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="home" class="hero">
+        <div class="hero-content">
+            <h1>Hasumi Site</h1>
+            <p>A Site for Myself</p>
+        </div>
+    </div>
+
+    <section class="diary-section">
+        <div class="container">
+            <div class="diary-input-card">
+                <h2>Journal</h2>
+                <input type="date" id="diaryDate">
+                <textarea id="diaryText" placeholder="What's up?"></textarea>
+                <button id="saveBtn">Save</button>
+            </div>
+
+            <div id="diaryList" class="diary-list">
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script> 
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Noto+Sans+JP:wght@100..900&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="home" class="hero">
+        <div class="hero-content">
+            <h1>Hasumi Site</h1>
+            <p>A Site for Myself</p>
+        </div>
+    </div>
+
+    <section class="search-section">
+        <div class="container">
+            
+            <div class="search-card">
+                <h2>Drama Episode Search</h2>
+                <p class="subtitle">Please enter Show name, Season and Episode number.</p>
+                
+                <div class="search-box">
+                    <input type="text" id="dramaName" placeholder="例: Breaking Bad" required>
+                    <div class="num-inputs">
+                        <input type="number" id="seasonNum" placeholder="S" min="1" required>
+                        <input type="number" id="episodeNum" placeholder="E" min="1" required>
+                    </div>
+                    <button id="searchBtn">Search</button>
+                </div>
+            </div>
+            <div id="resultArea" class="result-card hidden">
+                <h3 id="episodeTitle"></h3>
+                <div class="meta-info">
+                    <span id="showNameDisplay"></span> • S<span id="seasonDisplay"></span> E<span id="episodeDisplay"></span>
+                </div>
+                <div class="content-wrapper">
+                    <img id="episodeImage" src="" alt="Episode Image">
+                    <div id="episodeSummary" class="summary-text"></div>
+                </div>
+            </div>
+            
+            <p id="errorMsg" class="error-msg"></p>
+        </div>
+    </section>
+    <script src="script.js"></script> 
+</body>
+</html>
